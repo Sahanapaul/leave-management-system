@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap');
+
+:root {
+  --ink: #12263A;
+  --ink-soft: #B9C8D6;
+  --mist: #EAF1F6;
+  --leave: #F2B134;
+  --line: #D5DFE8;
+}
+
+.table td, .table th { vertical-align: middle; }
+.status-badge { min-width: 80px; }
+
+/* ---------- login page ---------- */
+body:has(.login-shell) { background: var(--mist) !important; }
+
+.login-shell {
+  max-width: 960px;
+  margin: 8vh auto 0;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.brand-panel {
+  background: var(--ink);
+  color: #fff;
+  padding: 2.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.brand-name { display: flex; align-items: center; gap: .6rem; font-weight: 600; }
+.brand-mark {
+  width: 14px; height: 14px; border-radius: 4px;
+  background: var(--leave); display: inline-block;
+}
+
+.brand-title {
+  font-family: 'Bricolage Grotesque', 'Segoe UI', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  line-height: 1.15;
+  max-width: 18ch;
+  margin: 0 0 .75rem;
+}
+.brand-text { color: var(--ink-soft); margin: 0; max-width: 34ch; }
+
+.mini-cal { max-width: 260px; }
+.mini-cal-title { font-weight: 600; margin-bottom: .6rem; }
+.mini-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+  font-size: .8rem;
+}
+.mini-cal-grid .dow { color: var(--ink-soft); font-size: .72rem; padding-bottom: 2px; }
+.mini-cal-grid .day { padding: 4px 0; border-radius: 6px; }
+.mini-cal-grid .day.leave {
+  background: var(--leave);
+  color: var(--ink);
+  font-weight: 600;
+  animation: leave-fill .7s ease .35s both;
+}
+.mini-cal-note { display: flex; align-items: center; gap: .5rem; margin-top: .75rem; color: var(--ink-soft); font-size: .8rem; }
+.mini-cal-note .swatch { width: 10px; height: 10px; border-radius: 3px; background: var(--leave); display: inline-block; }
+
+@keyframes leave-fill {
+  from { background: transparent; color: #fff; }
+  to   { background: var(--leave); color: var(--ink); }
+}
+
+.form-panel { padding: 2.75rem; display: flex; flex-direction: column; justify-content: center; }
+.form-title {
+  font-family: 'Bricolage Grotesque', 'Segoe UI', sans-serif;
+  font-weight: 700;
+  font-size: 1.75rem;
+  margin: 0 0 .35rem;
+}
+.form-hint { color: #5B6B7A; margin-bottom: 1.75rem; }
+
+.login-shell .form-control:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 .2rem rgba(18, 38, 58, .18);
+}
+
+.btn-signin { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn-signin:hover, .btn-signin:focus-visible { background: #0C1C2C; border-color: #0C1C2C; color: #fff; }
+.btn-signin:disabled { background: var(--ink); border-color: var(--ink); color: #fff; opacity: .75; }
+
+@media (max-width: 767.98px) {
+  .login-shell { grid-template-columns: 1fr; margin-top: 2vh; }
+  .mini-cal { display: none; }
+  .brand-panel, .form-panel { padding: 1.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mini-cal-grid .day.leave { animation: none; }
+}
+
+
+.login-shell .input-group .btn-outline-secondary {
+  border-color: #dee2e6;
+  color: #5B6B7A;
+}
+.login-shell .input-group .btn-outline-secondary:hover {
+  background: var(--mist);
+  color: var(--ink);
+}

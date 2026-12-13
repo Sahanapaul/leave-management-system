@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h4 class="mb-3">Admin dashboard</h4>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body"><div class="text-muted small">Total</div><div class="fs-3" id="cntTotal">-</div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body"><div class="text-muted small">Pending</div><div class="fs-3 text-warning" id="cntPending">-</div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body"><div class="text-muted small">Approved</div><div class="fs-3 text-success" id="cntApproved">-</div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body"><div class="text-muted small">Rejected</div><div class="fs-3 text-danger" id="cntRejected">-</div></div></div></div>
+</div>
+
+<div class="card mb-3">
+  <div class="card-body">
+    <form id="filterForm" class="row g-2 align-items-end">
+      <div class="col-md-3">
+        <label class="form-label" for="f_status">Status</label>
+        <select class="form-select" id="f_status">
+          <option value="">All</option><option>Pending</option><option>Approved</option><option>Rejected</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label" for="f_from">From date</label>
+        <input type="date" class="form-control" id="f_from">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label" for="f_to">To date</label>
+        <input type="date" class="form-control" id="f_to">
+      </div>
+      <div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Apply</button>
+        <button type="button" id="resetBtn" class="btn btn-outline-secondary">Reset</button>
+      </div>
+    </form>
+    <div id="empFilterInfo" class="mt-2 d-none">
+      Showing history for <strong id="empFilterName"></strong>
+      <button type="button" id="clearEmp" class="btn btn-sm btn-link">Show all employees</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <span>All leave requests</span>
+    <span id="listLoading" class="spinner-border spinner-border-sm d-none" role="status"></span>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead><tr><th>Employee</th><th>Type</th><th>Start</th><th>End</th><th>Reason</th><th>Status</th><th>Admin comment</th><th>Actions</th></tr></thead>
+      <tbody id="leaveRows"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal fade" id="decisionModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <form id="decisionForm" class="modal-content" novalidate>
+      <div class="modal-header"><h5 class="modal-title" id="decisionTitle">Decision</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body">
+        <input type="hidden" id="decision_id">
+        <input type="hidden" id="decision_status">
+        <div class="mb-3"><label class="form-label" for="decision_comment">Comment (optional)</label>
+          <textarea class="form-control" id="decision_comment" rows="3" maxlength="500"></textarea></div>
+        <div id="decisionError" class="text-danger small"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button id="decisionBtn" type="submit" class="btn btn-primary">
+          <span class="spinner-border spinner-border-sm d-none me-2" role="status"></span>Confirm</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/ui.js') }}"></script>
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

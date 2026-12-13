@@ -1,0 +1,60 @@
+﻿{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<div class="login-shell">
+  <section class="brand-panel">
+    <div class="brand-name"><span class="brand-mark" aria-hidden="true"></span>Leave Management</div>
+
+    <div>
+      <h1 class="brand-title">Plan your time off. Come back refreshed.</h1>
+      <p class="brand-text">Employee Leave Management System</p>
+    </div>
+
+    <div class="mini-cal" aria-hidden="true">
+      <div class="mini-cal-title">December 2026</div>
+      <div class="mini-cal-grid">
+        {% for d in ['M', 'T', 'W', 'T', 'F', 'S', 'S'] %}<span class="dow">{{ d }}</span>{% endfor %}
+        {% for d in range(1, 32) %}
+          <span class="day{% if 21 <= d <= 23 %} leave{% endif %}"{% if d == 1 %} style="grid-column-start: 2"{% endif %}>{{ d }}</span>
+        {% endfor %}
+      </div>
+      <div class="mini-cal-note"><span class="swatch"></span>Approved leave</div>
+    </div>
+  </section>
+
+  <section class="form-panel">
+    <h2 class="form-title">Sign in</h2>
+    <p class="form-hint">Use the email and password from your administrator.</p>
+
+    <form id="loginForm" novalidate>
+      <div class="mb-3">
+        <label class="form-label" for="email">Email</label>
+        <input type="email" class="form-control form-control-lg" id="email" autocomplete="username" required>
+      </div>
+      <div class="mb-4">
+        <label class="form-label" for="password">Password</label>
+        <div class="input-group">
+          <input type="password" class="form-control form-control-lg" id="password" autocomplete="current-password" required>
+          <button class="btn btn-outline-secondary" type="button" id="togglePw" aria-label="Show password">Show</button>
+        </div>
+      </div>
+      <button id="loginBtn" type="submit" class="btn btn-signin btn-lg w-100">
+        <span class="spinner-border spinner-border-sm d-none me-2" role="status"></span>Sign in
+      </button>
+    </form>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+<script>
+  $(function () {
+    $('#togglePw').on('click', function () {
+      var $p = $('#password');
+      var show = $p.attr('type') === 'password';
+      $p.attr('type', show ? 'text' : 'password');
+      $(this).text(show ? 'Hide' : 'Show').attr('aria-label', show ? 'Hide password' : 'Show password');
+    });
+  });
+</script>
+{% endblock %}
