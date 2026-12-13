@@ -1,4 +1,4 @@
-# Employee Leave Management System
+﻿# Employee Leave Management System
 
 Two independently runnable Flask applications:
 
@@ -7,7 +7,7 @@ Two independently runnable Flask applications:
 | REST API | `api_app` | 5000 | Business logic, SQLite database, JWT authentication, caching |
 | Client | `client_app` | 5001 | Browser UI (Jinja + Bootstrap + jQuery AJAX), server-side session, CSRF, proxy to the API |
 
-The browser only talks to the client app. The client calls the API server-side and keeps the JWT in the server-side Flask session. The token never reaches JavaScript, HTML or URLs.
+The browser only talks to the client app. The client calls the API server-side and keeps the JWT in the Flask session (a signed, HttpOnly cookie). The token never reaches JavaScript, HTML or URLs.
 
 ## Features
 
@@ -196,7 +196,7 @@ Passwords, hashes, tokens, session cookies and secret keys are never logged.
 ## Security notes
 
 - Passwords are hashed (Werkzeug); the hash is never returned by the API.
-- The JWT is stored only in the server-side Flask session (HttpOnly, SameSite=Lax cookie).
+- The JWT is stored only in the Flask session cookie (signed, HttpOnly, SameSite=Lax) and is never sent to JavaScript, HTML or URLs. The cookie is signed, not encrypted; for production, use server-side session storage such as Flask-Session with Redis.
 - CSRF token on all POST / PUT / PATCH / DELETE client requests.
 - The API enforces roles and ownership independently of the client.
 - Unknown request fields are rejected, so status cannot be injected on create or update.
